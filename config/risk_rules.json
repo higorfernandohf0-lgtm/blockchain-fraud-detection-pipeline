@@ -1,0 +1,68 @@
+{
+  "failed_tx_ratio": {
+    "moderate": {
+      "threshold": 0.005,
+      "score": 10
+    },
+    "high": {
+      "threshold": 0.01,
+      "score": 20
+    }
+  },
+
+  "zero_value_ratio": {
+    "high": {
+      "threshold": 0.50,
+      "score": 10
+    },
+    "extreme": {
+      "threshold": 0.80,
+      "score": 20
+    }
+  },
+
+  "tx_per_active_day": {
+    "high": {
+      "threshold": 100,
+      "score": 10
+    },
+    "extreme": {
+      "threshold": 500,
+      "score": 20
+    }
+  },
+
+  "max_tx_value_eth": {
+    "large": {
+      "threshold": 10000,
+      "score": 10
+    },
+    "extreme": {
+      "threshold": 100000,
+      "score": 20
+    }
+  },
+
+  "total_volume_eth": {
+    "high": {
+      "threshold": 100000,
+      "score": 10
+    },
+    "extreme": {
+      "threshold": 1000000,
+      "score": 15
+    }
+  },
+
+  "unique_receivers": {
+    "very_high": {
+      "threshold": 1000,
+      "score": 5
+    }
+  },
+
+  "risk_levels": {
+    "medium": 40,
+    "high": 70
+  }
+}
