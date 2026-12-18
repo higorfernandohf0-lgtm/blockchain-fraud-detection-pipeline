@@ -14,6 +14,39 @@ The project is designed as a practical demonstration of skills relevant to:
 
 ---
 
+## Results
+
+30,000 Ethereum transactions analyzed (3 wallets, 10,000 each), 23 behavioral features, explainable risk score from 0 to 100.
+
+| Wallet | Score | Level |
+|---|---:|---|
+| Binance Hot Wallet | 40 | MEDIUM |
+| Whale Example | 35 | LOW |
+| Vitalik | 10 | LOW |
+
+One finding worth noting: about 92% of the whale wallet transactions concentrate on a single counterparty. The pipeline reduces 29,646 raw relations to 6,568 edges across 6,535 counterparties.
+
+---
+
+## How to run
+
+```bash
+git clone <repository-url>
+cd blockchain-fraud-detection-pipeline
+python -m venv venv
+# Activate the venv, then:
+pip install -r requirements.txt
+python scripts/fetch_transactions.py
+python scripts/clean_transactions.py
+python scripts/build_features.py
+python scripts/calculate_risk_score.py
+python scripts/build_network.py
+python scripts/analyze_network.py
+python scripts/generate_charts.py
+```
+
+---
+
 ## Project Overview
 
 The pipeline analyzes Ethereum wallet activity across multiple stages:
@@ -341,35 +374,6 @@ Compares Top 1 and Top 5 counterparty transaction concentration across wallets.
 
 ---
 
-# Installation
-
-Clone the repository:
-
-```bash
-git clone <repository-url>
-cd blockchain-fraud-detection-pipeline
-```
-
-Create a virtual environment:
-
-```bash
-python -m venv venv
-```
-
-Activate it on Windows PowerShell:
-
-```powershell
-.\venv\Scripts\Activate.ps1
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
 # Environment Configuration
 
 Create a `.env` file in the project root.
@@ -383,54 +387,6 @@ ETHERSCAN_API_KEY=your_api_key_here
 Never commit real API keys, private keys, seed phrases, or wallet credentials.
 
 The `.env` file is excluded through `.gitignore`.
-
----
-
-# Running the Pipeline
-
-Run each stage from the project root.
-
-### 1. Collect transactions
-
-```bash
-python scripts/fetch_transactions.py
-```
-
-### 2. Clean the dataset
-
-```bash
-python scripts/clean_transactions.py
-```
-
-### 3. Generate wallet features
-
-```bash
-python scripts/build_features.py
-```
-
-### 4. Calculate risk signals
-
-```bash
-python scripts/calculate_risk_score.py
-```
-
-### 5. Build counterparty network
-
-```bash
-python scripts/build_network.py
-```
-
-### 6. Calculate network metrics
-
-```bash
-python scripts/analyze_network.py
-```
-
-### 7. Generate charts
-
-```bash
-python scripts/generate_charts.py
-```
 
 ---
 
